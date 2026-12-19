@@ -1,0 +1,85 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:wght@400;600;700&display=swap');
+
+:root {
+  font-family: 'Crimson Text', serif;
+  color: #f4e8cc;
+  background: #080d12;
+
+  --font-body: 'Crimson Text', serif;
+  --font-flourish: 'Cinzel', serif;
+
+  --gold-soft: #e4c98d;
+  --gold-dark: #9c783d;
+  --ink: #33251b;
+  --parchment: #ead9b5;
+  --glow-gold: 0 0 14px rgba(228, 201, 141, .35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #080d12;
+}
+
+.app__scene {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.scene-enter {
+  animation: sceneEnter .7s ease both;
+}
+
+@keyframes sceneEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

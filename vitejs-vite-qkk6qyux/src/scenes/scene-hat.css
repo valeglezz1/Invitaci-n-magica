@@ -1,0 +1,467 @@
+
+/* =========================================
+   SOMBRERO SELECCIONADOR
+   Diseño sin imágenes
+========================================= */
+
+.hat-scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(100, 75, 35, 0.22), transparent 55%),
+    linear-gradient(145deg, #101a19, #172522 55%, #0b1211);
+  color: #f3ead7;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.hat-scene::before {
+  content: "✦";
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  color: #b99b61;
+  font-size: 22px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hat-scene::after {
+  content: "✧";
+  position: absolute;
+  right: 13%;
+  bottom: 10%;
+  color: #b99b61;
+  font-size: 30px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hat-scene__background {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(180, 145, 80, 0.08), transparent 30%),
+    radial-gradient(circle at 80% 20%, rgba(180, 145, 80, 0.08), transparent 30%);
+  pointer-events: none;
+}
+
+.hat-scene__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+}
+
+/* =========================================
+   BIENVENIDA Y PANELES
+========================================= */
+
+.hat-welcome,
+.hat-panel {
+  width: 100%;
+  padding: 48px 38px;
+  text-align: center;
+  background: rgba(22, 35, 31, 0.94);
+  border: 1px solid rgba(190, 158, 99, 0.55);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+.hat-welcome::before,
+.hat-panel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(190, 158, 99, 0.2);
+  pointer-events: none;
+}
+
+.hat-eyebrow {
+  color: #c5a66d;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hat-welcome h1,
+.hat-panel h1 {
+  color: #e5c98d;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 12px 0 22px;
+}
+
+.hat-welcome__text,
+.hat-panel > p {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: #d9d0bd;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hat-welcome__image {
+  display: none;
+}
+
+.hat-symbol {
+  color: #c5a66d;
+  font-size: 38px;
+  margin: 12px auto 20px;
+}
+
+/* =========================================
+   CASAS
+========================================= */
+
+.house-crests,
+.quiz-crests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 28px auto;
+}
+
+.house-crests img,
+.quiz-crests img {
+  display: none;
+}
+
+.house-crests::before {
+  content: "GRYFFINDOR  ✦  SLYTHERIN  ✦  RAVENCLAW  ✦  HUFFLEPUFF";
+  display: block;
+  max-width: 100%;
+  color: #c5a66d;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2.4;
+}
+
+.house-name {
+  display: none;
+}
+
+/* =========================================
+   BOTONES GENERALES
+========================================= */
+
+.hat-button {
+  display: inline-block;
+  padding: 15px 30px;
+  margin-top: 18px;
+  border: 1px solid #c6a66c;
+  background: #b18c50;
+  color: #17211d;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hat-button:hover:not(:disabled) {
+  background: #d5ba83;
+  box-shadow: 0 0 25px rgba(197, 166, 109, 0.2);
+  transform: translateY(-2px);
+}
+
+.hat-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   NOMBRE
+========================================= */
+
+.hat-name-panel {
+  max-width: 580px;
+  margin: auto;
+}
+
+.hat-name-input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 15px;
+  border: 1px solid rgba(197, 166, 109, 0.65);
+  background: rgba(8, 17, 14, 0.7);
+  color: #f3ead7;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  outline: none;
+}
+
+.hat-name-input:focus {
+  border-color: #e5c98d;
+  box-shadow: 0 0 12px rgba(197, 166, 109, 0.15);
+}
+
+/* =========================================
+   CUESTIONARIO
+========================================= */
+
+.hat-quiz-panel {
+  max-width: 680px;
+  margin: auto;
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #c5a66d;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.quiz-progress {
+  width: 100%;
+  height: 4px;
+  margin: 12px 0 32px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.quiz-progress > div {
+  height: 100%;
+  background: #c5a66d;
+  transition: width 0.3s ease;
+}
+
+.quiz-crests {
+  color: #c5a66d;
+  font-size: 18px;
+  gap: 20px;
+}
+
+.quiz-question {
+  color: #f1dfb8;
+  font-size: clamp(21px, 4vw, 29px);
+  font-weight: normal;
+  line-height: 1.5;
+  margin: 24px 0 36px;
+  text-align: left;
+}
+
+/* =========================================
+   RESPUESTAS
+========================================= */
+
+.quiz-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+.quiz-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-height: 58px;
+  padding: 17px 20px;
+  border: 1px solid rgba(197, 166, 109, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+  color: #e9e0cf;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.quiz-answer:hover {
+  border-color: #c5a66d;
+  background: rgba(197, 166, 109, 0.1);
+}
+
+/* Letras A, B, C y D */
+
+.quiz-answer__letter {
+  display: inline-flex;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(197, 166, 109, 0.65);
+  color: #e5c98d;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  line-height: 1;
+  transition: all 0.25s ease;
+}
+
+/* Texto de cada respuesta */
+
+.quiz-answer > span:last-child {
+  flex: 1;
+  line-height: 1.7;
+}
+
+/* RESPUESTA SELECCIONADA */
+
+.quiz-answer.is-selected {
+  border: 2px solid #e5c98d;
+  background: rgba(197, 166, 109, 0.28);
+  color: #fff1d1;
+  box-shadow:
+    inset 4px 0 0 #c5a66d,
+    0 0 16px rgba(197, 166, 109, 0.16);
+  transform: translateX(4px);
+}
+
+.quiz-answer.is-selected .quiz-answer__letter {
+  background: #c5a66d;
+  color: #17211d;
+  border-color: #e5c98d;
+  font-weight: bold;
+}
+
+/* Navegación */
+
+.quiz-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.quiz-navigation button {
+  cursor: pointer;
+}
+
+/* =========================================
+   ERRORES Y FINAL
+========================================= */
+
+.hat-error {
+  margin: 16px auto;
+  color: #e9a69a;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.hat-finish {
+  text-align: center;
+}
+
+.hat-finish img {
+  display: none;
+}
+
+.hat-finish h1 {
+  color: #e5c98d;
+}
+
+.hat-finish__small {
+  color: #c5a66d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   CARGA
+========================================= */
+
+.magic-loader {
+  width: 38px;
+  height: 38px;
+  margin: 25px auto;
+  border: 2px solid rgba(197, 166, 109, 0.2);
+  border-top-color: #c5a66d;
+  border-radius: 50%;
+  animation: magic-spin 1s linear infinite;
+}
+
+@keyframes magic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   VOLVER
+========================================= */
+
+.hat-back {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: #c5a66d;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hat-back:hover {
+  color: #f1dfb8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .hat-scene {
+    padding: 22px 12px;
+  }
+
+  .hat-welcome,
+  .hat-panel {
+    padding: 38px 20px;
+  }
+
+  .quiz-question {
+    font-size: 21px;
+    margin-bottom: 30px;
+  }
+
+  .quiz-answer {
+    gap: 13px;
+    padding: 15px;
+  }
+
+  .quiz-navigation {
+    flex-wrap: wrap;
+  }
+
+  .house-crests::before {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}

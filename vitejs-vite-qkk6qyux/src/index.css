@@ -1,0 +1,194 @@
+:root {
+  /* Paleta nocturna mágica */
+  --night-900: #05070d;
+  --night-800: #0a0e1a;
+  --night-700: #111726;
+  --night-600: #1a2236;
+
+  /* Tinta verde oscura */
+  --ink: #1e3a2b;
+  --ink-strong: #142818;
+  --ink-soft: #3a5c47;
+
+  /* Pergamino */
+  --parchment: #e8d9b5;
+  --parchment-deep: #d4bd8e;
+  --parchment-dark: #b89a63;
+
+  /* Lacre */
+  --wax: #8f1d1d;
+  --wax-deep: #6b1010;
+  --wax-light: #b23232;
+
+  /* Dorado */
+  --gold: #c9a227;
+  --gold-soft: #e6c968;
+  --gold-dim: rgba(201, 162, 39, 0.45);
+
+  /* Tipografías */
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'IM Fell English', Georgia, serif;
+  --font-flourish: 'Tangerine', cursive;
+
+  /* Sombra mágica */
+  --glow-gold: 0 0 24px rgba(230, 201, 104, 0.25);
+  --shadow-deep: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--night-900);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--parchment);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ============ Escenario cinematográfico ============ */
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.scene__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  animation: bgBreathe 18s ease-in-out infinite alternate;
+}
+
+.scene__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, transparent 0%, rgba(5, 7, 13, 0.55) 100%),
+    linear-gradient(to bottom, rgba(5, 7, 13, 0.35), rgba(5, 7, 13, 0.85));
+}
+
+@keyframes bgBreathe {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+/* Capa de polvo mágico / estrellas */
+.scene__stars {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 244, 214, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 12%, rgba(255, 244, 214, 0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 58% 30%, rgba(230, 201, 104, 0.65) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 14%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 38%, rgba(230, 201, 104, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 52%, rgba(255, 244, 214, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 60%, rgba(255, 244, 214, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 74%, rgba(255, 244, 214, 0.4) 50%, transparent 51%);
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Entrada/salida de escenas */
+.scene-enter {
+  animation: sceneIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sceneIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ============ Botones mágicos ============ */
+.btn-magic {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 4vw, 16px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  background: linear-gradient(160deg, rgba(20, 28, 46, 0.92), rgba(10, 14, 26, 0.92));
+  border: 1px solid var(--gold-dim);
+  box-shadow: var(--glow-gold), inset 0 0 18px rgba(230, 201, 104, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+
+.btn-magic:hover,
+.btn-magic:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-soft);
+  box-shadow: 0 0 36px rgba(230, 201, 104, 0.4), inset 0 0 22px rgba(230, 201, 104, 0.14);
+  outline: none;
+}
+
+.btn-magic:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ============ Accesibilidad: reducir movimiento ============ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
